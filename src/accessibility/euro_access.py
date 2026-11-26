@@ -17,6 +17,7 @@ from accessibility.step6_gridviz_service_points import gridviz_tiling_points
 # maj:
 # edu: EL, MT, LU
 # health: CH, LU
+# CM
 
 # simplify s to min, using coeff
 # round values
