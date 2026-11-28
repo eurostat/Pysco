@@ -257,6 +257,7 @@ def compute_statistics(params, services=None, years=None):
                         shutil.copy(ofo + ".csv", params["deploy_target_folder"])
 
                 #TODO move that
+                '''
                 if decompose_timeseries:
                     print(datetime.now(), "decompose by time series", su, service)
 
@@ -264,6 +265,7 @@ def compute_statistics(params, services=None, years=None):
                     os.makedirs(out_folder_d, exist_ok=True)
 
                     hypercube_to_timeseries(df, out_folder_d)
+                '''
 
                 del df
                 gc.collect()
