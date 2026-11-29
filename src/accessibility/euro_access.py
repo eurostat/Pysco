@@ -15,6 +15,7 @@ from accessibility.step6_gridviz_service_points import gridviz_tiling_points
 
 # TODO
 # maj: # health: CH, LU # edu: EL, MT, LU
+# nothing changed in LU health 2026 ?
 # CM
 
 # simplify s to min, using coeff
