@@ -1,6 +1,6 @@
 {
     "steps": [6],
     "services": ["education","healthcare"],
-    "years": [2026],
+    "years": ["2026"],
     "deploy_target_folder": "/home/juju/pCloudDrive"
 }
