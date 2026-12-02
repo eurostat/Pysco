@@ -18,7 +18,7 @@ def get_countries_covered(service:str, year:str):
             "PL", "PT", "RO", "SK", "SI", "ES", "SE", "NO", "CH" ]
     #exclude: ["CH", "RS", "BA", "MK", "AL", "ME", "MD"],
     if service == "education": cnts.remove("CH")
-    if service == "education": cnts.remove("MT")
+    if service == "education" and year != "2026": cnts.remove("MT")
     if year == "2023": cnts.append("AL")
     return cnts
 

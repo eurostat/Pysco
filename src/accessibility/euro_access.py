@@ -14,7 +14,7 @@ from accessibility.step6_gridviz_service_points import gridviz_tiling_points
 
 
 # TODO
-# check malta - on stat atlas points
+# check malta - on stat atlas points. education 2026
 # maj: # health: CH, LU # edu: EL, MT, LU
 # CM
 
