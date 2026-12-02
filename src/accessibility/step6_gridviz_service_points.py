@@ -86,11 +86,11 @@ def gridviz_tiling_points(params, services=None, years=None, prepare_csv=True, a
                     )
 
             if "deploy_target_folder" in params:
-                ozip = out_folder + service + "_" + year +"_point.zip"
-                if os.path.exists(ozip): continue
+                ozip = out_folder + service + "_" + year +"_point"
+                if os.path.exists(ozip + ".zip"): continue
 
                 print(datetime.now(), service, year, "Zip tiles")
-                shutil.make_archive(out_folder + service + "_" + year +"_point", "zip", out_folder + "/")
+                shutil.make_archive(ozip, "zip", out_folder + "/" + service + "/" + year)
                 print(datetime.now(), service, year, "Move zip file")
-                shutil.copy(ozip, params["deploy_target_folder"])
+                shutil.copy(ozip + ".zip", params["deploy_target_folder"])
 
