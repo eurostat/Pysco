@@ -20,6 +20,7 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
 
     for grid_resolution in resolutions:
         cell_id_fun_ = partial(cell_id_fun, grid_resolution=grid_resolution)
+        file_size = 200000 if grid_resolution == 100 else 500000
 
         for service in services:
 
@@ -69,7 +70,7 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
                         grid_resolution= grid_resolution,
                         cell_network_max_distance= 1500,
                         to_network_cost= 1 if mode == "FOOT_BIKE_M" or mode == "CAR_M" else 15 / 3.6,
-                        file_size = 200000 if grid_resolution == 100 else 500000,
+                        file_size = file_size,
                         extention_buffer = extension_buffer,
                         detailled = True,
                         densification_distance = grid_resolution,
