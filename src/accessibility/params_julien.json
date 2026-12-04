@@ -1,6 +1,6 @@
 {
     "steps": [1,2,3,4],
-    "services": ["atm", "pharma"],
+    "services": ["pharma", "atm"],
     "years": null,
     "deploy_target_folder": "/home/juju/pCloudDrive"
 }
