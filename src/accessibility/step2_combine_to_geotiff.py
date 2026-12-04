@@ -33,7 +33,7 @@ def combine_to_geotiff(params, services=None, years=None, resolutions=[100]):
         for service in services:
             for mode in params["modes"][service]:
 
-                k = 5 if service == "evrp" else 3
+                k = params["k"][service]
                 years_ = years if years is not None else params["pois_datasets"][service].keys()
 
                 for year in years_:
