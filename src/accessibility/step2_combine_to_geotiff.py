@@ -13,6 +13,7 @@ from utils.geotiff import geotiff_mask_by_countries, rename_geotiff_bands
 # define country codes for the countries covered, depending on the country and the year
 # TODO move that to params
 def get_countries_covered(service:str, year:str):
+    if service == "atm": return ["PT"]
     if service == "evrp": return "all"
     cnts = ["AT", "BE", "BG", "HR", "CY", "CZ", "DE", "DK", "EE", "FI", "FR",
             "EL", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
