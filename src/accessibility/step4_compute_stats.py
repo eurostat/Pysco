@@ -38,6 +38,20 @@ access_classes = {
         "GT_15_MN": lambda v: (v>=15*60), # & (v>=0),
         "GT_20_MN": lambda v: (v>=20*60), # & (v>=0),
     },
+    "pharma" : {
+        "TOTAL": lambda v:True,
+        "GT_2_MN": lambda v: (v>=2*60), # & (v>=0),
+        "GT_10_MN": lambda v: (v>=10*60), # & (v>=0),
+        "GT_15_MN": lambda v: (v>=15*60), # & (v>=0),
+        "GT_20_MN": lambda v: (v>=20*60), # & (v>=0),
+    },
+    "atm" : {
+        "TOTAL": lambda v:True,
+        "GT_2_MN": lambda v: (v>=2*60), # & (v>=0),
+        "GT_10_MN": lambda v: (v>=10*60), # & (v>=0),
+        "GT_15_MN": lambda v: (v>=15*60), # & (v>=0),
+        "GT_20_MN": lambda v: (v>=20*60), # & (v>=0),
+    },
     "evrp" : {
         "TOTAL": lambda v:True,
         "GT_500_M": lambda v: (v>=500), # & (v>=0),
