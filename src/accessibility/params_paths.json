@@ -17,6 +17,12 @@
             "2023": "/home/juju/geodata/gisco/basic_services/education_2023_3035_20261021.gpkg",
             "2020": "/home/juju/geodata/gisco/basic_services/education_2020_3035_20261021.gpkg"
         },
+        "pharma": {
+            "2026": "pharma_last_3035_20261204.gpkg"
+        },
+        "atm": {
+            "2026": "atm_2026.gpkg"
+        },
         "evrp": {
             "2023": "/home/juju/geodata/gisco/recharging_points/evrp_2023_3035.gpkg",
             "2024": "/home/juju/geodata/gisco/recharging_points/evrp_2024_3035.gpkg",
@@ -41,6 +47,12 @@
             "2023": "v2026_10",
             "2026": "v2026_11"
         },
+        "pharma": {
+            "2026": "v2026_12"
+        },
+        "atm": {
+            "2026": "v2026_12"
+        },
         "evrp": {
             "2023": "v2026_07",
             "2024": "v2026_05",
@@ -50,11 +62,15 @@
     "access_indicator" : {
         "healthcare" : ["N1","AN3"],
         "education" : ["N1","AN3"],
+        "pharma" : ["N1","AN3"],
+        "atm" : ["N1","AN5"],
         "evrp" : ["N1","AN5"]
     },
     "modes" : {
         "healthcare": ["CAR_S"],
         "education": ["CAR_S", "FOOT_BIKE_M"],
+        "pharma": ["CAR_S"],
+        "atm": ["CAR_S"],
         "evrp": ["CAR_M"]
     },
     "modes_stats" : {
@@ -64,11 +80,15 @@
             "FOOT": {"grid_mode":"FOOT_BIKE_M", "coeff":0.9, "mode_unit":"MN"},
             "BIKE": {"grid_mode":"FOOT_BIKE_M", "coeff":0.24, "mode_unit":"MN"}
         },
+        "pharma": {"CAR": {"grid_mode":"CAR_S", "coeff":1, "mode_unit":"MN"}},
+        "atm": {"CAR": {"grid_mode":"CAR_S", "coeff":1, "mode_unit":"MN"}},
         "evrp": {"CAR": {"grid_mode":"CAR_M", "coeff":1, "mode_unit":"M"}}
     },
     "stats_versions": {
         "healthcare": "v2026_11",
         "education": "v2026_11",
+        "pharma": "v2026_12",
+        "atm": "v2026_12",
         "evrp": "v2026_09"
     },
     "country_gpkg": "/home/juju/geodata/gisco/CNTR_RG_100K_2024_3035.gpkg",
