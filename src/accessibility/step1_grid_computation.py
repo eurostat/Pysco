@@ -23,9 +23,7 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
         file_size = 200000 if grid_resolution == 100 else 500000
 
         for service in services:
-
-            # TODO move that to params
-            bbox = params["bbox"]
+            bbox = params["bbox"][service]
 
             for mode in params["modes"][service]:
 

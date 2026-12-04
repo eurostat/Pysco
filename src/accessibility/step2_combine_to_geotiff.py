@@ -61,7 +61,7 @@ def combine_to_geotiff(params, services=None, years=None, resolutions=[100]):
                     parquet_grid_to_geotiff(
                         files,
                         geotiff,
-                        bbox = params["bbox"],
+                        bbox = params["bbox"][service],
                         attributes=["cost_1", "cost_average_" + str(k)],
                         parquet_nodata_values=[-1],
                         dtype = np.int32 if service=="evrp" else np.int16,
