@@ -14,9 +14,9 @@ from accessibility.step6_gridviz_service_points import gridviz_tiling_points
 
 
 # TODO
-# ATM pharma
+# pharma BE CZ DE DK EE FR HR HU IT LU PT SE
+# ATM: stats
 # nuts codes to param ?
-# geo extent to param ?
 
 # simplify s to min, using coeff
 # round values
