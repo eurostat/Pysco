@@ -7,6 +7,27 @@
         "atm": [ 0, 1000000, 3500000, 3100000 ],
         "evrp": [ 900000, 900000, 6600000, 5500000 ]
     },
+    "extension_buffer_m": {
+        "healthcare": 60000,
+        "education": 20000,
+        "pharma": 20000,
+        "atm": 20000,
+        "evrp": 20000
+    },
+    "nb_processors": {
+        "healthcare": 2,
+        "education": 3,
+        "pharma": 3,
+        "atm": 4,
+        "evrp": 3
+    },
+    "k": {
+        "healthcare": 3,
+        "education": 3,
+        "pharma": 3,
+        "atm": 5,
+        "evrp": 5
+    },
     "pois_datasets": {
         "healthcare": {
             "2026": "/home/juju/geodata/gisco/basic_services/healthcare_2026_3035_20261125.gpkg",

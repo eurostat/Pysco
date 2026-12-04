@@ -365,13 +365,13 @@ def accessibility_grid_k_nearest_dijkstra_parallel(
         cell_network_max_distance=-1,
         to_network_cost = None,
         file_size = 100000,
-        extention_buffer = 30000,
+        extention_buffer_m = 30000,
         detailled = False,
         densification_distance = None,
         cost_simplification_fun = None,
         keep_distance_to_node = False,
         threshold_connected_component_to_remove_node_nb = -1,
-        num_processors = 1,
+        nb_processors = 1,
         show_detailled_messages = False,
         shuffle = False,
         ):
@@ -418,7 +418,7 @@ def accessibility_grid_k_nearest_dijkstra_parallel(
     # build list of processes parameters
     processes_params = [ (
             xy,
-            extention_buffer,
+            extention_buffer_m,
             file_size,
             out_folder,
             pois_loader,
@@ -443,6 +443,6 @@ def accessibility_grid_k_nearest_dijkstra_parallel(
         ) for xy in processes_params ]
 
     # launch parallel processes
-    print(datetime.now(), "launch", len(processes_params), "process(es) on", num_processors, "processor(s)")
-    Pool(num_processors).starmap(accessibility_grid_k_nearest_dijkstra_xy, processes_params)
+    print(datetime.now(), "launch", len(processes_params), "process(es) on", nb_processors, "processor(s)")
+    Pool(nb_processors).starmap(accessibility_grid_k_nearest_dijkstra_xy, processes_params)
 

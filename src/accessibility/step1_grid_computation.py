@@ -28,8 +28,8 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
             for mode in params["modes"][service]:
 
                 # TODO move that to params
-                extension_buffer = 20000 if service in ["education", "evrp", "atm"] else 60000
-                num_processors = 3 if service == "evrp" else 4 if service == "atm" else 3 if service == "education" else 2
+                extension_buffer_m = 20000 if service in ["education", "evrp", "atm"] else 60000
+                nb_processors = 3 if service == "evrp" else 4 if service == "atm" else 3 if service == "education" else 2
                 k = 5 if service == "evrp" or service == "atm" else 3
 
                 years_ = years if years is not None else params["pois_datasets"][service].keys()
@@ -69,12 +69,12 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
                         cell_network_max_distance= 1500,
                         to_network_cost= 1 if mode == "FOOT_BIKE_M" or mode == "CAR_M" else 15 / 3.6,
                         file_size = file_size,
-                        extention_buffer = extension_buffer,
+                        extention_buffer_m = extension_buffer_m,
                         detailled = True,
                         densification_distance = grid_resolution,
                         cost_simplification_fun = cost_simplification_fun,
                         threshold_connected_component_to_remove_node_nb = 50,
-                        num_processors = num_processors,
+                        nb_processors = nb_processors,
                         shuffle=True,
                         show_detailled_messages = False
                     )
