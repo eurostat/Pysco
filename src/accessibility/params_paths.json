@@ -18,10 +18,10 @@
             "2020": "/home/juju/geodata/gisco/basic_services/education_2020_3035_20261021.gpkg"
         },
         "pharma": {
-            "2026": "pharma_last_3035_20261204.gpkg"
+            "2026": "/home/juju/geodata/gisco/basic_services/pharma_last_3035_20261204.gpkg"
         },
         "atm": {
-            "2026": "atm_2026.gpkg"
+            "2026": "/home/juju/geodata/gisco/basic_services/atm_2026.gpkg"
         },
         "evrp": {
             "2023": "/home/juju/geodata/gisco/recharging_points/evrp_2023_3035.gpkg",
