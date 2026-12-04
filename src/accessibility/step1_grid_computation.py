@@ -22,7 +22,16 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
         cell_id_fun_ = partial(cell_id_fun, grid_resolution=grid_resolution)
 
         for service in services:
+
+            # TODO move that to params
+            bbox = params["bbox"]
+
             for mode in params["modes"][service]:
+
+                # TODO move that to params
+                extension_buffer = 20000 if service in ["education", "evrp"] else 60000
+                num_processors = 3 if service == "evrp" else 3 if service == "education" else 2
+                k = 5 if service == "evrp" or service == "atm" else 3,
 
                 years_ = years if years is not None else params["pois_datasets"][service].keys()
 
@@ -47,9 +56,9 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
                     accessibility_grid_k_nearest_dijkstra_parallel(
                         pois_loader = pois_loader_,
                         road_network_loader = road_network_loader_,
-                        bbox = params["bbox"],
+                        bbox = bbox,
                         out_folder = out_folder_service_year,
-                        k = 5 if service == "evrp" else 3,
+                        k = k,
                         weight_function = weight_function_CAR_M if mode == "CAR_M" else weight_function_CAR_S if mode == "CAR_S" else weight_function_walking_biking_distance,
                         is_not_snappable_fun = is_not_snappable_fun,
                         initial_node_level_fun = initial_node_level_fun,
@@ -59,14 +68,14 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
                         cell_id_fun = cell_id_fun_,
                         grid_resolution= grid_resolution,
                         cell_network_max_distance= 1500,
-                        to_network_speed_ms= 1 if mode == "FOOT_BIKE_M" or mode == "CAR_M" else 15 / 3.6,
+                        to_network_cost= 1 if mode == "FOOT_BIKE_M" or mode == "CAR_M" else 15 / 3.6,
                         file_size = 200000 if grid_resolution == 100 else 500000,
-                        extention_buffer = 20000 if service in ["education", "evrp"] else 60000,
+                        extention_buffer = extension_buffer,
                         detailled = True,
                         densification_distance = grid_resolution,
                         cost_simplification_fun = cost_simplification_fun,
                         threshold_connected_component_to_remove_node_nb = 50,
-                        num_processors = 3 if service == "evrp" else 3 if service == "education" else 2,
+                        num_processors = num_processors,
                         shuffle=True,
                         show_detailled_messages = False
                     )
