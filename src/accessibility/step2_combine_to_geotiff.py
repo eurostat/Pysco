@@ -14,6 +14,7 @@ from utils.geotiff import geotiff_mask_by_countries, rename_geotiff_bands
 # TODO move that to params
 def get_countries_covered(service:str, year:str):
     if service == "atm": return ["PT"]
+    if service == "pharma": return ["BE", "CZ", "DE", "DK", "EE", "FR", "HR", "HU", "IT", "LU", "PT", "SE"]
     if service == "evrp": return "all"
     cnts = ["AT", "BE", "BG", "HR", "CY", "CZ", "DE", "DK", "EE", "FI", "FR",
             "EL", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",

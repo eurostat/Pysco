@@ -105,6 +105,7 @@ def region_filter(id_att:str, service:str, year:str):
     if service == "education": cnts.remove("CH")
     if service == "education" and year != "2026": cnts.remove("MT")
     if service == "atm": cnts = ["PT"]
+    if service == "pharma": cnts = ["BE", "CZ", "DE", "DK", "EE", "FR", "HR", "HU", "IT", "LU", "PT", "SE"]
     def out(r):
         id = r[id_att]
         # skip special ones for education
