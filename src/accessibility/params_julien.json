@@ -1,5 +1,5 @@
 {
-    "steps": [1,2,3],
+    "steps": [1,2,3,4],
     "services": ["atm"],
     "years": null,
     "deploy_target_folder": "/home/juju/pCloudDrive"
