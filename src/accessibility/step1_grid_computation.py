@@ -28,8 +28,8 @@ def compute_accessibility_grids(params, services=None, years=None, resolutions=[
             for mode in params["modes"][service]:
 
                 # TODO move that to params
-                extension_buffer = 20000 if service in ["education", "evrp"] else 60000
-                num_processors = 3 if service == "evrp" else 3 if service == "education" else 2
+                extension_buffer = 20000 if service in ["education", "evrp", "atm"] else 60000
+                num_processors = 3 if service == "evrp" else 3 if service == "atm" else 3 if service == "education" else 2
                 k = 5 if service == "evrp" or service == "atm" else 3,
 
                 years_ = years if years is not None else params["pois_datasets"][service].keys()
